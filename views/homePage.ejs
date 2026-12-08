@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./partials/head') %>
+        <title>Blogify - Share Your Stories</title>
+
+        <style>
+            /* General */
+            body {
+                background: #ffffff;
+            }
+
+            /* Hero Section */
+            .hero {
+                padding: 90px 0;
+                background: #eef4ff;
+            }
+
+            .hero img {
+                width: 100%;
+                height: 350px;
+                object-fit: cover;
+                border-radius: 15px;
+            }
+
+            /* Add Blog Section */
+            .add-blog-section {
+                background: #f8faff;
+                padding: 60px 0;
+            }
+
+            .add-blog-card {
+                background: white;
+                border: 1px solid #e8efff;
+                border-radius: 15px;
+                padding: 40px;
+                box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+            }
+
+            .add-blog-card h2 {
+                font-weight: 700;
+            }
+
+            .add-blog-icon {
+                width: 65px;
+                height: 65px;
+                min-width: 65px;
+                background: #e8efff;
+                color: #0d6efd;
+                border-radius: 15px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 30px;
+            }
+
+            /* Latest Blogs */
+            .blog-card {
+                background: white;
+                border-radius: 12px;
+                overflow: hidden;
+                transition: transform 0.3s ease;
+                height: 100%;
+                box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+            }
+
+            .blog-card:hover {
+                transform: translateY(-5px);
+            }
+
+            .blog-card img {
+                width: 100%;
+                height: 220px;
+                object-fit: cover;
+            }
+
+            .blog-content {
+                padding: 20px;
+            }
+
+            .category {
+                background: #e8efff;
+                color: #0d6efd;
+                padding: 6px 12px;
+                border-radius: 20px;
+                font-size: 13px;
+            }
+
+            .blog-content h4 {
+                line-height: 1.4;
+            }
+
+            /* Footer */
+            footer {
+                background: #f8faff;
+                padding: 35px 0;
+                border-top: 1px solid #eeeeee;
+            }
+
+            /* Responsive */
+            @media (max-width: 768px) {
+                .hero {
+                    padding: 50px 0;
+                }
+
+                .hero h1 {
+                    font-size: 36px;
+                }
+
+                .add-blog-card {
+                    padding: 25px;
+                }
+
+                .add-blog-icon {
+                    width: 55px;
+                    height: 55px;
+                    min-width: 55px;
+                    font-size: 25px;
+                }
+            }
+        </style>
+</head>
+
+<body>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <%- include('./partials/navbar') %>
+
+
+        <!-- ==================== HERO SECTION ==================== -->
+        <section class="hero">
+
+            <div class="container">
+
+                <div class="row align-items-center">
+
+                    <!-- Hero Content -->
+                    <div class="col-lg-6">
+
+                        <span class="badge bg-primary mb-3">
+                            Welcome to Blogify
+                        </span>
+
+                        <h1 class="fw-bold">
+                            Share Your Ideas,
+                            <span class="text-primary">Inspire Others.</span>
+                        </h1>
+
+                        <p class="text-secondary fs-5 mt-3">
+                            Discover interesting stories, share your knowledge
+                            and connect with people through the power of writing.
+                        </p>
+
+                        <a href="#blogs" class="btn btn-primary btn-lg mt-3">
+                            Explore Blogs
+                        </a>
+
+                    </div>
+
+                    <!-- Hero Image -->
+                    <div class="col-lg-6 mt-4 mt-lg-0">
+
+                        <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1000"
+                            alt="Person writing a blog">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================== ADD BLOG SECTION ==================== -->
+        <section class="add-blog-section">
+
+            <div class="container">
+
+                <div class="add-blog-card">
+
+                    <div class="row align-items-center">
+
+                        <!-- Left: Image -->
+                        <div class="col-lg-5 mb-4 mb-lg-0">
+
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEPRNjDkP9Sr726gvDM3CRqVT2lG1kNsMX8Kg1PmJwQ6bRn0huBvwBBHyn&s=10"
+                                alt="Writing a blog" class="img-fluid rounded-4"
+                                style="width: 100%; height: 280px; object-fit: cover;">
+
+                        </div>
+
+                        <!-- Right: Content -->
+                        <div class="col-lg-7">
+
+                            <h2 class="fw-bold mb-3">
+                                Have a Story to Share?
+                            </h2>
+
+                            <p class="text-secondary">
+                                Share your knowledge, experiences, ideas and creativity
+                                with the Blogify community. Your words can make a difference!
+                            </p>
+
+                            <p class="text-secondary">
+                                Create your own blog and inspire thousands of readers.
+                                Start writing today!
+                            </p>
+
+                            <% if (locals.user) { %>
+
+                                <a href="/add-new-blog" class="btn btn-primary btn-lg mt-2">
+                                    <i class="bi bi-plus-circle me-2"></i>
+                                    Add New Blog
+                                </a>
+
+                                <% } else { %>
+
+                                    <a href="/user/login" class="btn btn-primary btn-lg mt-2">
+                                        <i class="bi bi-box-arrow-in-right me-2"></i>
+                                        Login to Write
+                                    </a>
+
+                                    <% } %>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==================== LATEST BLOGS SECTION ==================== -->
+        <section class="container py-5" id="blogs">
+
+            <!-- Section Heading -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h2 class="fw-bold">
+                    Latest Blogs
+                </h2>
+
+            </div>
+
+
+
+            <!-- Blog Cards -->
+            <div class="row g-4">
+                <% if (locals.blogs && locals.blogs.length> 0) { %>
+
+                    <% locals.blogs.forEach(blog=> { %>
+
+                        <div class="col-md-6 col-lg-4">
+
+                            <div class="blog-card">
+
+                                <img src="<%= blog.coverImg %>">
+
+                                <div class="blog-content">
+
+                                    <span class="category">
+                                        <%= blog.category %>
+                                    </span>
+
+                                    <h4 class="fw-bold mt-3">
+                                        <%= blog.title.length > 120 
+                                        ? blog.title.substring(0, 60) + '...'
+                                        : blog.title
+                                        %>
+                                    </h4>
+
+                                    <p class="text-secondary">
+                                        <%= blog.content.length > 120 
+                                            ? blog.content.substring(0, 120) + '...'
+                                            : blog.content
+                                        %>
+                                    </p>
+
+                                    <div class="d-flex justify-content-between text-secondary small">
+                                        <span>By <%= blog.createdBy?.fullName || 'Unkonwn Author' %></span>
+                                        <span><%= Math.max(1, Math.ceil(blog.content.trim().split(/\s+/).length/200)) %> min</span>
+                                    </div>
+
+                                    <a href="/blog/<%= blog._id %>" class="btn btn-outline-primary mt-3">
+                                        Read More
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <% }) %>
+
+                            <% } else { %>
+
+                                <div class="col-12 text-center">
+                                    <h4 class="text-secondary">
+                                        No blogs available yet!
+                                    </h4>
+                                </div>
+
+                                <% } %>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ==================== FOOTER ==================== -->
+        <footer class="text-center">
+
+            <div class="container">
+
+                <h3 class="fw-bold">
+                    Blog<span class="text-primary">ify.</span>
+                </h3>
+
+                <p class="text-secondary">
+                    Share your thoughts. Inspire the world.
+                </p>
+
+                <p class="small text-secondary mb-0">
+                    © 2026 Blogify. All rights reserved.
+                </p>
+
+            </div>
+
+        </footer>
+
+
+        <!-- ==================== BOOTSTRAP JS ==================== -->
+        <%- include('./partials/script') %>
+
+</body>
+
+</html>
