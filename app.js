@@ -3,6 +3,7 @@ const app = express();
 
 const connectMongoDB = require('./connection');
 const PATH = require('path');
+const PORT = process.env.PORT || 1600
 
 const blogRoute = require('./routes/blog.routes');
 const userRoute = require('./routes/user.routes');
@@ -43,8 +44,8 @@ app.use('/user', userRoute);
 // Database Connection & Server
 connectMongoDB(process.env.MONGO_URL)
     .then(() => {
-        app.listen(process.env.PORT, () => {
-            console.log(`Server Started at PORT ${process.env.PORT}`);
+        app.listen(PORT, () => {
+            console.log(`Server Started at PORT ${PORT}`);
         });
         console.log('MongoDB connected!');
     })
